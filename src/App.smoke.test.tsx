@@ -1,15 +1,18 @@
 // @vitest-environment happy-dom
 import { act } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
 import { App } from "./App";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
+const roots: Root[] = [];
+
 function mount(opts: { builder?: boolean } = { builder: true }) {
   const el = document.createElement("div");
   document.body.appendChild(el);
   const root = createRoot(el);
+  roots.push(root);
   act(() => root.render(<App />));
   // the encyclopedia is the landing page; most tests start from the builder
   if (opts.builder) act(() => (([...el.querySelectorAll("nav.tabs button")].find((b) => b.textContent === "Outfit Builder") as HTMLElement).click()));
@@ -18,7 +21,12 @@ function mount(opts: { builder?: boolean } = { builder: true }) {
 const click = (el: Element) => act(() => (el as HTMLElement).click());
 const tab = (el: HTMLElement, label: string) => [...el.querySelectorAll("nav.tabs button")].find((b) => b.textContent === label)!;
 
-afterEach(() => {
+afterEach(async () => {
+  // Let pending hashchange events fire, then unmount so no update outlives the test environment.
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 0));
+  });
+  act(() => roots.splice(0).forEach((r) => r.unmount()));
   document.body.innerHTML = "";
   localStorage.clear();
   window.location.hash = "";
