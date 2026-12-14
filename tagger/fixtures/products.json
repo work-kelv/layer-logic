@@ -1,0 +1,244 @@
+[
+  {
+    "id": "fx-base-light",
+    "title": "Men's Lightweight Merino Base Layer Crew",
+    "description": "Next-to-skin merino crew that wicks moisture.",
+    "specs": [
+      "150 gsm merino wool"
+    ],
+    "expected": {
+      "code": "B",
+      "warmth": 2,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-base-heavy",
+    "title": "Women's Thermal Leggings - Expedition Weight",
+    "description": "Brushed grid interior traps warmth for very cold days.",
+    "specs": [],
+    "expected": {
+      "code": "B",
+      "warmth": 5,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-heattech",
+    "title": "HEATTECH Extra Warm Crew Neck Long Sleeve T-Shirt",
+    "description": "Heat-generating, moisture-wicking thermal innerwear.",
+    "specs": [],
+    "expected": {
+      "code": "B",
+      "warmth": 3,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-fleece-grid",
+    "title": "Grid Fleece Quarter-Zip Pullover",
+    "description": "Lightweight Polartec grid fleece midlayer for high-output days.",
+    "specs": [],
+    "expected": {
+      "code": "F",
+      "warmth": 3,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-fleece-heavy",
+    "title": "Sherpa High-Pile Fleece Jacket",
+    "description": "Cozy 300-weight pile for cold camp evenings.",
+    "specs": [],
+    "expected": {
+      "code": "F",
+      "warmth": 6,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-down-ul",
+    "title": "Ultra Light Down Jacket",
+    "description": "Packable down jacket with 90% duck down.",
+    "specs": [
+      "Fill power: 640"
+    ],
+    "expected": {
+      "code": "D",
+      "warmth": 4,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-down-numeric",
+    "title": "Alpine Down Hoody",
+    "description": "Warm, light down hoody for belays.",
+    "specs": [
+      "800-fill goose down",
+      "Fill weight: 180 g"
+    ],
+    "expected": {
+      "code": "D",
+      "warmth": 7,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-down-parka",
+    "title": "Long Down Parka",
+    "description": "Expedition-grade goose down parka with baffled construction.",
+    "specs": [
+      "700 fill power"
+    ],
+    "expected": {
+      "code": "D",
+      "warmth": 8,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-synthetic",
+    "title": "Insulated Hoody",
+    "description": "Synthetic insulation that stays warm when damp.",
+    "specs": [
+      "60 g/m2 Coreloft insulation"
+    ],
+    "expected": {
+      "code": "D",
+      "warmth": 4,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-down-vest",
+    "title": "Down Vest",
+    "description": "Layerable goose down vest.",
+    "specs": [
+      "850 fill power"
+    ],
+    "expected": {
+      "code": "D",
+      "warmth": 4,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-softshell",
+    "title": "Softshell Jacket",
+    "description": "Stretch woven, DWR-treated, wind-resistant softshell with a brushed back.",
+    "specs": [],
+    "expected": {
+      "code": "S",
+      "warmth": 3,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-windshell",
+    "title": "Ultralight Wind Shell",
+    "description": "Packable wind jacket with water-repellent finish.",
+    "specs": [],
+    "expected": {
+      "code": "S",
+      "warmth": 1,
+      "confidence": "medium",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-hardshell",
+    "title": "3L GORE-TEX Hardshell Jacket",
+    "description": "Waterproof, windproof and breathable with fully taped seams.",
+    "specs": [
+      "20,000 mm waterproof rating"
+    ],
+    "expected": {
+      "code": "H",
+      "warmth": 2,
+      "confidence": "high",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-insulated-shell",
+    "title": "Waterproof Insulated Ski Jacket",
+    "description": "Waterproof DryVent shell with synthetic insulation and taped seams.",
+    "specs": [
+      "PrimaLoft fill"
+    ],
+    "expected": {
+      "code": "H",
+      "warmth": 5,
+      "confidence": "medium",
+      "flags": [
+        "insulated-shell"
+      ],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-3in1",
+    "title": "3-in-1 Rain Jacket",
+    "description": "Waterproof shell with a zip-in fleece liner.",
+    "specs": [],
+    "expected": {
+      "code": "H",
+      "warmth": 5,
+      "confidence": "medium",
+      "flags": [],
+      "excluded": false
+    }
+  },
+  {
+    "id": "fx-excluded",
+    "title": "Merino Wool Hiking Socks",
+    "description": "Warm cushioned socks.",
+    "specs": [],
+    "expected": {
+      "code": null,
+      "warmth": null,
+      "confidence": "none",
+      "flags": [],
+      "excluded": true
+    }
+  },
+  {
+    "id": "fx-unknown",
+    "title": "Classic Cotton Tee",
+    "description": "Everyday short-sleeve t-shirt.",
+    "specs": [],
+    "expected": {
+      "code": null,
+      "warmth": null,
+      "confidence": "none",
+      "flags": [
+        "no-function-signal"
+      ],
+      "excluded": false
+    }
+  }
+]

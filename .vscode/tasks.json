@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "dev: web app", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "test: TypeScript", "type": "npm", "script": "test", "group": "test", "problemMatcher": [] },
+    { "label": "test: Python tagger", "type": "shell", "command": "python -m unittest discover -s tests -v", "options": { "cwd": "${workspaceFolder}/tagger/python" }, "group": "test", "problemMatcher": [] },
+    { "label": "tag: fixtures (Python)", "type": "shell", "command": "python -m layer_tagger.cli tag ../fixtures/products.json --summary", "options": { "cwd": "${workspaceFolder}/tagger/python" }, "problemMatcher": [] }
+  ]
+}

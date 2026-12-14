@@ -1,0 +1,19 @@
+[project]
+name = "layer-tagger"
+version = "0.1.0"
+description = "Rule-based warmth-point + function-code tagger for winter garments (Layer Logic)"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+fashion-gen = ["h5py"]
+
+[project.scripts]
+layer-tagger = "layer_tagger.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["layer_tagger", "layer_tagger.sources"]

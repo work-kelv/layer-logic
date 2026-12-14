@@ -1,0 +1,4 @@
+[
+  {"Product Id": "1001", "Product Name": "Men's Softshell Jacket", "Brand Name": "SampleBrand", "Abbreviated Description": "Stretch woven softshell", "Description": "Wind-resistant stretch woven softshell with DWR finish and brushed back.", "Category Name": "Jackets", "Subcategory Name": "Softshell", "Retail Price": "149.00", "Sale Price": "119.00", "Buy URL": "", "Merchant Name": "Sample Merchant"},
+  {"Product Id": "1002", "Product Name": "Women's Synthetic Insulated Hoody", "Brand Name": "SampleBrand", "Description": "Breathable insulated hoody with 100 g/m2 synthetic insulation.", "Category Name": "Jackets", "Subcategory Name": "Insulated", "Retail Price": "229.00", "Buy URL": "", "Merchant Name": "Sample Merchant"}
+]

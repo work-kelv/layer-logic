@@ -1,0 +1,489 @@
+{
+  "$comment": "Shared rule set for the Layer Logic auto-tagger. Consumed by src/tagger/tagger.ts AND tagger/python/layer_tagger/tagger.py. Patterns are matched case-insensitively against lowercased text; keep them to the regex subset common to JavaScript and Python (no lookbehind, no named groups).",
+  "version": 1,
+  "titleWeightMultiplier": 1.5,
+  "precedence": [
+    "H",
+    "S",
+    "D",
+    "F",
+    "B"
+  ],
+  "exclude": [
+    {
+      "pattern": "\\b(socks?|gloves?|mittens?|beanie|hat|cap|balaclava|neck gaiter|scarf|boots?|shoes?|sneakers?|backpack|bag|sleeping bag|tent)\\b",
+      "reason": "accessory / non-layer item"
+    }
+  ],
+  "functionRules": {
+    "B": [
+      {
+        "pattern": "\\bbase ?layers?\\b",
+        "weight": 5
+      },
+      {
+        "pattern": "\\bheattech\\b",
+        "weight": 5
+      },
+      {
+        "pattern": "\\bthermal (top|crew|shirt|leggings|tights|bottoms?|underwear)\\b",
+        "weight": 4
+      },
+      {
+        "pattern": "\\b(leggings|tights|long johns|long underwear)\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bcapilene\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bzeo-?line\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bmeco\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bnext[- ]to[- ]skin\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bmerino\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\blong[- ]?sleeve (tee|t-shirt|top|crew)\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\b(moisture[- ]wicking|wicks?|wicking)\\b",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bcrew(neck)?\\b",
+        "weight": 1
+      }
+    ],
+    "F": [
+      {
+        "pattern": "\\bfleece\\b",
+        "weight": 4
+      },
+      {
+        "pattern": "\\bmid[- ]?layer\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bpower ?(stretch|grid)\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\b(sherpa|pile|teddy)\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bchameece\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bpolartec\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\bgrid\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\bbetter sweater\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\b(quarter|half|1/4|1/2)[- ]zip\\b",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bpullover\\b",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bbreathable (warmth|insulation)\\b",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(sweater|knit|knitted|cardigan)\\b",
+        "weight": 1
+      }
+    ],
+    "D": [
+      {
+        "pattern": "\\bdown (jacket|parka|sweater|hoody|hoodie|vest|coat|pullover)\\b",
+        "weight": 4
+      },
+      {
+        "pattern": "\\b(ultra ?)?light down\\b",
+        "weight": 4
+      },
+      {
+        "pattern": "\\b\\d{3} ?-?(fill|fp|cuin)\\b",
+        "weight": 4
+      },
+      {
+        "pattern": "\\bfill[- ]power\\b",
+        "weight": 4
+      },
+      {
+        "pattern": "\\b(goose|duck|responsible) down\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bdown[- ](fill|filled|insulation|insulated)\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bpuff(er|y)?\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\b(primaloft|coreloft|thermoball|thermawrap|plumafill|omni-heat infinity)\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\binsulated (jacket|hoody|hoodie|parka|vest|coat)\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bsynthetic insulation\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bnuptse\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bbaffles?\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\b(loft|lofty)\\b",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bparka\\b",
+        "weight": 1
+      }
+    ],
+    "S": [
+      {
+        "pattern": "\\bsoft ?shell\\b",
+        "weight": 5
+      },
+      {
+        "pattern": "\\bwind ?(shell|breaker|jacket)\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bwind ?(proof|stopper)\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\b(apex|schoeller|infinium)\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\bwind[- ]resistant\\b",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(dwr|water[- ]repellent|water[- ]resistant|omni-shield)\\b",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bstretch( woven)?\\b",
+        "weight": 1
+      }
+    ],
+    "H": [
+      {
+        "pattern": "\\bhard ?shell\\b",
+        "weight": 5
+      },
+      {
+        "pattern": "\\bgore-?tex\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\b(h2no|dryvent|futurelight|omni-tech|pertex shield|outdry|event)\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\brain ?(jacket|shell|coat|wear)\\b",
+        "weight": 3
+      },
+      {
+        "pattern": "\\bwaterproof\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\b(2\\.5|3)[- ]?(l|layer)\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\b(taped|sealed) seams\\b|\\bseam[- ]sealed\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\b\\d{4,5} ?mm\\b",
+        "weight": 2
+      },
+      {
+        "pattern": "\\bstorm\\b",
+        "weight": 1
+      }
+    ]
+  },
+  "insulatedShell": {
+    "$comment": "A garment whose function is H or S but which also scores this much D evidence is flagged as an insulated shell (it fills two slots).",
+    "minInsulationScore": 3
+  },
+  "warmth": {
+    "B": {
+      "baseline": 2,
+      "numeric": {
+        "kind": "gsm",
+        "thresholds": [
+          [
+            150,
+            2
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            260,
+            4
+          ],
+          [
+            100000,
+            5
+          ]
+        ]
+      },
+      "weightClass": [
+        {
+          "pattern": "\\bmid ?-?weight\\b",
+          "delta": 1,
+          "label": "midweight"
+        },
+        {
+          "pattern": "\\bextra warm\\b",
+          "delta": 1,
+          "label": "extra-warm grade"
+        },
+        {
+          "pattern": "\\b(heavy ?-?weight|expedition|thermal ?weight|ultra warm)\\b",
+          "delta": 2,
+          "label": "heavyweight / expedition grade"
+        }
+      ],
+      "features": [
+        {
+          "pattern": "\\b(brushed|fleece[- ]lined|grid(ded)? fleece|grid interior)\\b",
+          "delta": 1,
+          "label": "brushed / grid interior"
+        }
+      ]
+    },
+    "F": {
+      "baseline": 4,
+      "weightClass": [
+        {
+          "pattern": "\\b100 ?-?(weight|wt)\\b|\\b(light ?-?weight|micro ?fleece|grid|power ?grid|air)\\b",
+          "delta": -1,
+          "label": "lightweight / grid fleece"
+        },
+        {
+          "pattern": "\\b200 ?-?(weight|wt)\\b|\\bmid ?-?weight\\b",
+          "delta": 1,
+          "label": "200-weight / midweight"
+        },
+        {
+          "pattern": "\\b300 ?-?(weight|wt)\\b|\\b(heavy ?-?weight|sherpa|high[- ]pile|pile|teddy)\\b",
+          "delta": 2,
+          "label": "300-weight / high-pile"
+        }
+      ],
+      "features": [
+        {
+          "pattern": "\\b(wind ?pro|windproof|windstopper|wind[- ]resistant)\\b",
+          "delta": 1,
+          "label": "wind-resistant face"
+        },
+        {
+          "pattern": "\\b(vest|gilet)\\b",
+          "delta": -1,
+          "label": "vest (no sleeves)"
+        }
+      ]
+    },
+    "D": {
+      "baseline": 6,
+      "numeric": {
+        "kind": "insulation",
+        "downThresholds": [
+          [
+            60,
+            4
+          ],
+          [
+            100,
+            5
+          ],
+          [
+            160,
+            6
+          ],
+          [
+            240,
+            7
+          ],
+          [
+            320,
+            8
+          ],
+          [
+            420,
+            9
+          ],
+          [
+            100000,
+            10
+          ]
+        ],
+        "syntheticThresholds": [
+          [
+            40,
+            3
+          ],
+          [
+            60,
+            4
+          ],
+          [
+            100,
+            5
+          ],
+          [
+            133,
+            6
+          ],
+          [
+            170,
+            7
+          ],
+          [
+            100000,
+            8
+          ]
+        ],
+        "referenceFillPower": 600
+      },
+      "weightClass": [
+        {
+          "pattern": "\\b(ultra ?light|ultralight|superlight|micro ?puff)\\b",
+          "delta": -2,
+          "label": "ultralight puffy"
+        },
+        {
+          "pattern": "\\b(light ?-?weight|light down|down sweater|packable)\\b",
+          "delta": -1,
+          "label": "lightweight puffy"
+        },
+        {
+          "pattern": "\\b(expedition|belay|heavy ?-?weight|arctic|polar|long (down )?(coat|parka))\\b|\\bparka\\b",
+          "delta": 2,
+          "label": "parka / expedition weight"
+        }
+      ],
+      "features": [
+        {
+          "pattern": "\\b(vest|gilet)\\b",
+          "delta": -2,
+          "label": "vest (no sleeves)",
+          "skipWhenNumeric": true
+        },
+        {
+          "pattern": "\\bhybrid\\b",
+          "delta": -1,
+          "label": "hybrid (partial insulation)"
+        }
+      ]
+    },
+    "S": {
+      "baseline": 2,
+      "weightClass": [
+        {
+          "pattern": "\\b(wind ?shell|wind ?breaker|ultra ?light|ultralight|packable)\\b",
+          "delta": -1,
+          "label": "ultralight wind shell"
+        }
+      ],
+      "features": [
+        {
+          "pattern": "\\b(fleece[- ]?(backed|lined)|brushed (back|backer|interior)|grid (back|backer|backing))\\b",
+          "delta": 1,
+          "label": "fleece-backed"
+        },
+        {
+          "pattern": "\\b(insulated|padded|primaloft|thermal lining)\\b",
+          "delta": 2,
+          "label": "insulated softshell"
+        },
+        {
+          "pattern": "\\b(windproof|windstopper|infinium)\\b",
+          "delta": 1,
+          "label": "fully windproof"
+        }
+      ]
+    },
+    "H": {
+      "baseline": 2,
+      "weightClass": [
+        {
+          "pattern": "\\b(ultra ?light|ultralight|packable|light ?-?weight|2\\.5 ?l)\\b",
+          "delta": -1,
+          "label": "lightweight / packable shell"
+        }
+      ],
+      "features": [
+        {
+          "pattern": "\\b(insulated|padded|primaloft|synthetic fill|down[- ]filled|thermal lining)\\b",
+          "delta": 3,
+          "label": "insulated hardshell"
+        },
+        {
+          "pattern": "\\b(3[- ]in[- ]1|zip[- ]in (fleece|liner))\\b",
+          "delta": 3,
+          "label": "3-in-1 / zip-in liner"
+        }
+      ]
+    }
+  },
+  "numericPatterns": {
+    "gsm": "\\b(\\d{2,3}) ?(gsm|g/m2|g/m²|g/sqm)\\b",
+    "fillPower": "\\b(\\d{3}) ?-?(fill(?:[- ]power)?|fp|cuin)\\b",
+    "fillWeight": "\\b(\\d{2,3}) ?g(?:rams?)? (?:of )?(?:fill|down|goose down|duck down)\\b|\\bfill weight:? ?(\\d{2,3}) ?g\\b",
+    "syntheticWeight": "\\b(\\d{2,3}) ?(?:g/m2|g/m²|gsm|g) (?:of )?(?:primaloft|coreloft|thermoball|thermawrap|synthetic|insulation|plumafill)\\b"
+  },
+  "confidence": {
+    "high": {
+      "minScore": 6,
+      "minMargin": 3
+    },
+    "medium": {
+      "minScore": 3
+    }
+  }
+}

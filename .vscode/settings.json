@@ -1,0 +1,6 @@
+{
+  "python.analysis.extraPaths": ["./tagger/python"],
+  "python.testing.unittestEnabled": true,
+  "python.testing.cwd": "${workspaceFolder}/tagger/python",
+  "python.testing.unittestArgs": ["-s", "tests", "-p", "test_*.py"]
+}

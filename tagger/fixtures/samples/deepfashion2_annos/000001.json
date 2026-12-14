@@ -1,0 +1,1 @@
+{"source": "user", "pair_id": 1, "item1": {"category_name": "long sleeve outwear", "category_id": 4, "style": 1, "bounding_box": [10, 20, 200, 300]}, "item2": {"category_name": "trousers", "category_id": 8, "style": 1, "bounding_box": [30, 280, 190, 500]}}

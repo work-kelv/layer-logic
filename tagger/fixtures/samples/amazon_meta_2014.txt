@@ -1,0 +1,1 @@
+{'asin': 'SAMPLE1001', 'title': "Thermal Base Layer Leggings - Heavyweight", 'brand': 'SampleBrand', 'description': 'Brushed thermal leggings for skiing.', 'categories': [['Clothing, Shoes & Jewelry', 'Women', 'Clothing', 'Active']]}
