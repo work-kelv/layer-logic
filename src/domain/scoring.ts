@@ -30,16 +30,24 @@ export interface Activity {
   /** Self-generated airflow (riding down a slope, cycling) added to ambient wind. */
   extraWindKmh: number;
   highOutput: boolean;
+  /**
+   * What the outer layer must do. "waterproof": snow sports where falls, sitting in snow and wet lift
+   * seats press water into the fabric, so a waterproof hardshell (H) is the norm. "carry-waterproof":
+   * a softshell is fine on the move, but a hardshell should be in the pack. "any": no special need.
+   */
+  shellNeed: ShellNeed;
   note: string;
 }
 
+export type ShellNeed = "any" | "waterproof" | "carry-waterproof";
+
 export const ACTIVITIES: Activity[] = [
-  { id: "standing", label: "Standing still / waiting", met: "~1–1.5", metRange: [1, 1.5], requiredOffset: 4, extraWindKmh: 0, highOutput: false, note: "Bus stops, spectating, photography. Your body makes very little heat, so insulation does all the work." },
-  { id: "city-walk", label: "City walking", met: "~3", metRange: [2.5, 3.5], requiredOffset: 0, extraWindKmh: 0, highOutput: false, note: "Steady, moderate output with stops indoors. This is the reference case." },
-  { id: "commute-cycle", label: "Commuter cycling", met: "~5–7", metRange: [5, 7], requiredOffset: -2, extraWindKmh: 18, highOutput: false, note: "Decent heat output, but your own speed adds wind chill to the front of the body." },
-  { id: "resort-ski", label: "Resort skiing / snowboarding", met: "~1.5 on lifts, ~5 on runs", metRange: [1.5, 5], requiredOffset: 0, extraWindKmh: 15, highOutput: false, note: "Alternates hard runs with cold, windy chairlift rides. Dress for the lift, vent on the run. Four or five layers are normal on cold days." },
-  { id: "hiking", label: "Winter hiking", met: "~6", metRange: [5, 7], requiredOffset: -3, extraWindKmh: 0, highOutput: true, note: "Sustained output. Sweat management matters as much as warmth." },
-  { id: "ski-touring", label: "Ski touring / running", met: "~8–10", metRange: [8, 10], requiredOffset: -6, extraWindKmh: 0, highOutput: true, note: "Very high output on the move. Carry the puffy for stops rather than wearing it." },
+  { id: "standing", label: "Standing still / waiting", met: "~1–1.5", metRange: [1, 1.5], requiredOffset: 4, extraWindKmh: 0, highOutput: false, shellNeed: "any", note: "Bus stops, spectating, photography. Your body makes very little heat, so insulation does all the work." },
+  { id: "city-walk", label: "City walking", met: "~3", metRange: [2.5, 3.5], requiredOffset: 0, extraWindKmh: 0, highOutput: false, shellNeed: "any", note: "Steady, moderate output with stops indoors. This is the reference case." },
+  { id: "commute-cycle", label: "Commuter cycling", met: "~5–7", metRange: [5, 7], requiredOffset: -2, extraWindKmh: 18, highOutput: false, shellNeed: "any", note: "Decent heat output, but your own speed adds wind chill to the front of the body." },
+  { id: "resort-ski", label: "Resort skiing / snowboarding", met: "~1.5 on lifts, ~5 on runs", metRange: [1.5, 5], requiredOffset: 0, extraWindKmh: 15, highOutput: false, shellNeed: "waterproof", note: "Alternates hard runs with cold, windy chairlift rides. Dress for the lift, vent on the run. Four or five layers are normal on cold days. Wear a waterproof hardshell (H): falls, sitting in snow and wet lift seats soak anything less." },
+  { id: "hiking", label: "Winter hiking", met: "~6", metRange: [5, 7], requiredOffset: -3, extraWindKmh: 0, highOutput: true, shellNeed: "any", note: "Sustained output. Sweat management matters as much as warmth." },
+  { id: "ski-touring", label: "Ski touring / running", met: "~8–10", metRange: [8, 10], requiredOffset: -6, extraWindKmh: 0, highOutput: true, shellNeed: "carry-waterproof", note: "Very high output on the move. Climb in a softshell, and carry the puffy and a packable hardshell for stops, the descent and bad weather." },
 ];
 
 export const TOLERANCE_OFFSET: Record<Tolerance, number> = { "runs-cold": 2, average: 0, "runs-warm": -2 };
@@ -188,6 +196,9 @@ export function evaluateOutfit(outfit: Outfit, c: Conditions, opts: { shellFit?:
   const shell = outfit.shell[0] ?? null;
   const shellFit: Fit = opts.shellFit ?? shell?.fit ?? "regular";
 
+  /** Snow sports where the outer layer is pressed into snow (falls, sitting, lift seats). */
+  const onSlopes = activity.shellNeed === "waterproof";
+
   const layer = (slot: Slot, index: number, pick: SlotPick): LayerResult => ({ slot, index, pick, raw: pick.warmth, effective: pick.warmth, reasons: [] });
 
   // --- Base ---
@@ -262,10 +273,16 @@ export function evaluateOutfit(outfit: Outfit, c: Conditions, opts: { shellFit?:
             ? "Synthetic fill keeps much of its warmth when damp, but a waterproof (H) shell would keep it dry."
             : "Wet down clumps and loses most of its loft. Put a waterproof hardshell (H) over it, or switch to a synthetic puff.",
         });
-      } else if (c.precip === "snow" && !shell && isOutermost && p.insulation !== "synthetic") {
+      } else if (c.precip === "snow" && !shell && isOutermost && p.insulation !== "synthetic" && !onSlopes) {
         m *= 0.9;
         r.reasons.push("melting snow dampens the down (×0.9)");
       }
+    }
+
+    if (onSlopes && !shell && isOutermost) {
+      const f = p.code === "D" ? (p.insulation === "synthetic" ? 0.85 : 0.7) : 0.8;
+      m *= f;
+      r.reasons.push(`snow from falls and lift seats melts into it (×${f})`);
     }
 
     r.effective = round1(r.raw * m);
@@ -293,7 +310,33 @@ export function evaluateOutfit(outfit: Outfit, c: Conditions, opts: { shellFit?:
       detail: "A DWR finish sheds showers and snow, but steady rain soaks through and chills everything underneath. Use a hardshell (H).",
     });
   }
-  if (!shell && c.precip !== "none") {
+  if (onSlopes && shell?.code === "S") {
+    shellLayers[0].effective = round1(shellLayers[0].effective * 0.8);
+    shellLayers[0].reasons.push("snow pressed in by falls and wet lift seats gets through the DWR (×0.8)");
+    warn({
+      id: "softshell-slopes",
+      severity: c.precip === "none" ? "caution" : "serious",
+      title: "Softshell on the slopes",
+      detail: "Ski and snowboard guides recommend a waterproof hardshell (H), at least ~10,000 mm and 15–20k for wet snow. A softshell's DWR sheds light snow, but kneeling, sitting and falling in snow press water through it. Keep the softshell for dry, high-output days.",
+    });
+  }
+  if (onSlopes && !shell) {
+    warn({
+      id: "no-shell-slopes",
+      severity: "serious",
+      title: "No waterproof shell on the slopes",
+      detail: "Snow from falls, sitting on the snow and wet chairlift seats melts into uncovered insulation, and the chairlift wind goes straight through it. Add a waterproof hardshell (H).",
+    });
+  }
+  if (activity.shellNeed === "carry-waterproof" && shell?.code !== "H") {
+    warn({
+      id: "pack-hardshell",
+      severity: "info",
+      title: "Pack a hardshell",
+      detail: "A softshell is the right call on the climb, but touring guides recommend a packable waterproof hardshell in the pack for the descent and for weather that moves in, even on a good forecast.",
+    });
+  }
+  if (!shell && c.precip !== "none" && !onSlopes) {
     warn({
       id: "no-shell-precip",
       severity: isWet(c.precip) ? "serious" : "caution",
@@ -318,7 +361,10 @@ export function evaluateOutfit(outfit: Outfit, c: Conditions, opts: { shellFit?:
       id: "hardshell-breathability",
       severity: "info",
       title: "Hardshell on a dry, high-output day",
-      detail: "Waterproof membranes breathe far less than softshells. If it isn't raining, a softshell (S) usually manages sweat better.",
+      detail:
+        activity.shellNeed === "carry-waterproof"
+          ? "Waterproof membranes breathe far less than softshells. Climb in a softshell (S) if it's dry, and put the hardshell on for the descent."
+          : "Waterproof membranes breathe far less than softshells. If it isn't raining, a softshell (S) usually manages sweat better.",
     });
   }
   if (bases.length === 0 && feelsLikeC < 5 && (insulators.length || shell)) {
@@ -391,7 +437,10 @@ export function suggestOutfits(garments: Garment[], c: Conditions, count = 3): S
   const bases = representatives(["B"]);
   const fleeces = representatives(["F"]);
   const puffies = representatives(["D"]);
-  const shells = representatives(["S", "H"]);
+  // On the slopes, guides recommend a waterproof hardshell, so suggestions only use H shells there.
+  const needsWaterproof = getActivity(c.activity).shellNeed === "waterproof";
+  const shells = representatives(needsWaterproof ? ["H"] : ["S", "H"]);
+  const shellOptions: (Garment | null)[] = needsWaterproof && shells.length ? shells : [null, ...shells];
 
   const insulatorOptions: Garment[][] = [[], ...fleeces.map((f) => [f]), ...puffies.map((d) => [d])];
   for (const f of fleeces) for (const d of puffies) insulatorOptions.push([f, d]);
@@ -401,7 +450,7 @@ export function suggestOutfits(garments: Garment[], c: Conditions, count = 3): S
   const results: Suggestion[] = [];
   for (const b of [null, ...bases]) {
     for (const ins of insulatorOptions) {
-      for (const s of [null, ...shells]) {
+      for (const s of shellOptions) {
         const outfit: Outfit = {
           base: b ? [garmentToPick(b)] : [],
           insulator: ins.map(garmentToPick),

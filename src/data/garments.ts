@@ -23,6 +23,7 @@ const rows: Row[] = [
   ["Patagonia", "Down Sweater", "D", 6, "Classic down jacket with goose down fill in a light, windproof shell.", { insulation: "down" }],
   ["Patagonia", "Houdini Jacket", "S", 1, "Ultralight packable wind shell with a DWR finish; blocks wind, not rain.", { fit: "trim" }],
   ["Patagonia", "Torrentshell 3L Jacket", "H", 2, "3-layer waterproof, breathable rain jacket for hiking and travel.", { fit: "regular" }],
+  ["Patagonia", "Powder Town Jacket", "H", 2, "Waterproof, breathable ski and snowboard shell with a powder skirt; cut roomy to layer underneath.", { fit: "roomy" }],
 
   // Arc'teryx
   ["Arc'teryx", "Rho LT Zip Neck", "B", 3, "Midweight base layer with a brushed interior, built for cold-weather activity."],
@@ -31,6 +32,7 @@ const rows: Row[] = [
   ["Arc'teryx", "Cerium Hoody", "D", 6, "Lightweight down hoody with high fill-power goose down and synthetic insulation in moisture-prone zones.", { insulation: "down" }],
   ["Arc'teryx", "Gamma Hoody", "S", 3, "Stretch woven softshell with a brushed backer; wind-resistant and DWR-treated.", { fit: "trim" }],
   ["Arc'teryx", "Beta AR Jacket", "H", 2, "Versatile GORE-TEX hardshell; waterproof, windproof, all-round mountain use.", { fit: "regular" }],
+  ["Arc'teryx", "Sabre Jacket", "H", 2, "GORE-TEX ski and snowboard shell with a relaxed fit, helmet-compatible hood and powder skirt.", { fit: "roomy" }],
 
   // Discovery Expedition
   ["Discovery Expedition", "Long Down Parka", "D", 9, "Knee-length down parka with heavy goose down fill for static city cold.", { insulation: "down" }],
@@ -60,6 +62,7 @@ const rows: Row[] = [
   ["The North Face", "1996 Retro Nuptse Jacket", "D", 8, "Boxy, high-loft down puffer jacket; very warm for static cold.", { insulation: "down" }],
   ["The North Face", "Apex Bionic Softshell", "S", 3, "Windproof, water-resistant softshell with a soft brushed interior.", { fit: "regular" }],
   ["The North Face", "Venture 2 Jacket", "H", 1, "Lightweight, packable 2.5L DryVent waterproof rain jacket.", { fit: "regular" }],
+  ["The North Face", "Freedom Insulated Jacket", "H", 5, "Waterproof DryVent ski and snowboard jacket with synthetic insulation and a snow skirt.", { fit: "regular" }],
 
   // Columbia
   ["Columbia", "Omni-Heat Midweight Baselayer Crew", "B", 3, "Midweight base layer with a heat-reflective lining; wicks moisture."],

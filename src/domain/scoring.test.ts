@@ -94,6 +94,29 @@ describe("stacked layers", () => {
     expect(s.some((x) => x.evaluation.layers.length >= 4)).toBe(true);
   });
 
+  it("expects a waterproof hardshell on the slopes", () => {
+    const c: Conditions = { ...base, tempC: -5, windKmh: 10, precip: "none", activity: "resort-ski" };
+    const soft = evaluateOutfit(o([pick("B", 2)], [pick("F", 4)], [pick("S", 2)]), c);
+    const hard = evaluateOutfit(o([pick("B", 2)], [pick("F", 4)], [pick("H", 2)]), c);
+    const none = evaluateOutfit(o([pick("B", 2)], [pick("F", 4)], []), c);
+    expect(soft.warnings.map((w) => w.id)).toContain("softshell-slopes");
+    expect(none.warnings.find((w) => w.id === "no-shell-slopes")?.severity).toBe("serious");
+    expect(hard.warnings.map((w) => w.id)).not.toContain("softshell-slopes");
+    expect(hard.effective).toBeGreaterThan(soft.effective);
+    // The same softshell is fine for city walking.
+    const city = evaluateOutfit(o([pick("B", 2)], [pick("F", 4)], [pick("S", 2)]), { ...c, activity: "city-walk" });
+    expect(city.warnings.map((w) => w.id)).not.toContain("softshell-slopes");
+    for (const x of suggestOutfits(STARTER_GARMENTS, c)) {
+      expect(x.outfit.shell[0]?.code).toBe("H");
+    }
+  });
+
+  it("tells ski tourers to pack a hardshell when climbing in a softshell", () => {
+    const c: Conditions = { ...base, tempC: -5, windKmh: 10, activity: "ski-touring" };
+    const e = evaluateOutfit(o([pick("B", 2)], [], [pick("S", 2)]), c);
+    expect(e.warnings.find((w) => w.id === "pack-hardshell")?.severity).toBe("info");
+  });
+
   it("produces suggestions from the catalog", () => {
     const s = suggestOutfits(STARTER_GARMENTS, { ...base, tempC: -10, windKmh: 25 });
     expect(s).toHaveLength(3);

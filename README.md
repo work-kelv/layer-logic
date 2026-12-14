@@ -77,6 +77,10 @@ tagger/
   under one shell count as one fit step tighter. Two fleeces with no shell in wind trigger a warning.
 - **Effective points** = layer points with multipliers: unshelled fleece in wind ×0.9 / 0.7 / 0.5; down under a
   trim / regular shell ×0.7 / 0.85; wet down without a hardshell ×0.5 (synthetic ×0.85); softshell in rain ×0.6.
+- **Shells for snow sports:** resort skiing/snowboarding expects a waterproof hardshell (H). On the slopes a softshell
+  counts ×0.8 and gets a warning (falls, sitting in snow and wet lift seats push water through DWR); no shell gets a
+  serious warning and the outermost insulator loses ×0.7 (down) / 0.85 (synthetic) / 0.8 (fleece). Suggestions for
+  this activity only use H shells. Ski touring gets an info note to carry a hardshell when climbing in a softshell.
 - **Verdict** from the margin (effective − required): too cold / marginal / dialed in / warm / overkill. High-output
   activities get tighter overheating limits.
 
