@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import {
   ACTIVITIES,
   MAX_LAYERS,
@@ -103,6 +103,17 @@ export function BuilderView({ garments, picks, setPicks, onOpenEntry }: Props) {
 
   const shell = outfit.shell[0];
   const hasPuffy = outfit.insulator.some((p) => p.code === "D");
+
+  // On narrow screens the rating sits below the controls; a docked summary keeps it in view.
+  const resultRef = useRef<HTMLElement>(null);
+  const [resultVisible, setResultVisible] = useState(false);
+  useEffect(() => {
+    const el = resultRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setResultVisible(e.isIntersecting), { threshold: 0.02 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div className="builder">
@@ -210,7 +221,7 @@ export function BuilderView({ garments, picks, setPicks, onOpenEntry }: Props) {
         )}
       </section>
 
-      <section className="panel result" aria-labelledby="result-h" aria-live="polite">
+      <section className="panel result" aria-labelledby="result-h" aria-live="polite" ref={resultRef}>
         <h2 id="result-h">Rating</h2>
         <div className={`verdict verdict-${evaluation.verdict.id}`}>
           <span className="verdict-icon" aria-hidden>{VERDICT_ICON[evaluation.verdict.id]}</span>
@@ -241,30 +252,30 @@ export function BuilderView({ garments, picks, setPicks, onOpenEntry }: Props) {
             <tbody>
               {evaluation.slots.map((s) =>
                 s.layers.length === 0 ? (
-                  <tr key={s.slot}>
-                    <td>{SLOT_LABEL[s.slot]}</td>
-                    <td><span className="muted">empty (0)</span></td>
-                    <td className="num">0</td>
-                    <td className="num">0</td>
-                    <td className="muted">—</td>
+                  <tr key={s.slot} className="is-empty">
+                    <td className="c-slot">{SLOT_LABEL[s.slot]}</td>
+                    <td className="c-garment"><span className="muted">empty (0)</span></td>
+                    <td className="num c-raw" data-label="Raw">0</td>
+                    <td className="num c-eff" data-label="Effective">0</td>
+                    <td className="muted c-adj none">—</td>
                   </tr>
                 ) : (
                   s.layers.map((l) => (
                     <tr key={`${s.slot}-${l.index}`}>
-                      <td>{l.index === 0 ? SLOT_LABEL[s.slot] : <span className="muted">+ {POSITION[s.slot][l.index]}</span>}</td>
-                      <td><TagChip code={l.pick.code} warmth={l.pick.warmth} /> {l.pick.label}</td>
-                      <td className="num">{l.raw}</td>
-                      <td className="num">{l.effective}</td>
-                      <td className="muted">{l.reasons.join("; ") || "—"}</td>
+                      <td className="c-slot">{l.index === 0 ? SLOT_LABEL[s.slot] : <span className="muted">+ {POSITION[s.slot][l.index]}</span>}</td>
+                      <td className="c-garment"><TagChip code={l.pick.code} warmth={l.pick.warmth} /> {l.pick.label}</td>
+                      <td className="num c-raw" data-label="Raw">{l.raw}</td>
+                      <td className="num c-eff" data-label="Effective">{l.effective}</td>
+                      <td className={`muted c-adj${l.reasons.length ? "" : " none"}`}>{l.reasons.join("; ") || "—"}</td>
                     </tr>
                   ))
                 ),
               )}
               <tr className="total">
-                <td colSpan={2}>Total</td>
-                <td className="num">{evaluation.raw}</td>
-                <td className="num">{evaluation.effective}</td>
-                <td className="muted">margin {evaluation.margin > 0 ? "+" : ""}{evaluation.margin}</td>
+                <td colSpan={2} className="c-slot">Total</td>
+                <td className="num c-raw" data-label="Raw">{evaluation.raw}</td>
+                <td className="num c-eff" data-label="Effective">{evaluation.effective}</td>
+                <td className="muted c-adj">margin {evaluation.margin > 0 ? "+" : ""}{evaluation.margin}</td>
               </tr>
             </tbody>
           </table>
@@ -309,6 +320,21 @@ export function BuilderView({ garments, picks, setPicks, onOpenEntry }: Props) {
           ))}
         </ol>
       </section>
+
+      <button
+        type="button"
+        className={`rating-dock verdict-${evaluation.verdict.id}${resultVisible ? " is-hidden" : ""}`}
+        onClick={() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+        aria-label={`${evaluation.verdict.label}: ${evaluation.effective} of ${evaluation.required} points. Jump to the full rating.`}
+        tabIndex={resultVisible ? -1 : 0}
+      >
+        <span className="verdict-icon" aria-hidden>{VERDICT_ICON[evaluation.verdict.id]}</span>
+        <span className="dock-text">
+          <strong>{evaluation.verdict.label}</strong>
+          <span className="muted">{evaluation.effective} / {evaluation.required} pts</span>
+        </span>
+        <span className="dock-cta">Rating ↓</span>
+      </button>
     </div>
   );
 }

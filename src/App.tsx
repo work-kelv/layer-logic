@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BuilderView, type PickState } from "./components/BuilderView";
 import { CatalogView } from "./components/CatalogView";
 import { EncyclopediaView } from "./components/EncyclopediaView";
@@ -52,10 +52,24 @@ export function App() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userGarments));
   }, [userGarments]);
 
+  // On phones the tab bar scrolls sideways: keep the active tab visible.
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // Scroll only the tab strip (scrollIntoView would also pan the page itself).
+    const nav = navRef.current;
+    const active = nav?.querySelector<HTMLElement>(".tab.active");
+    if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
+    const left = active.offsetLeft - nav.offsetLeft;
+    if (left < nav.scrollLeft || left + active.offsetWidth > nav.scrollLeft + nav.clientWidth) {
+      nav.scrollTo({ left: left - 8, behavior: "smooth" });
+    }
+  }, [tab]);
+
   const garments = useMemo(() => [...STARTER_GARMENTS, ...userGarments], [userGarments]);
   const go = (id: TabId) => {
     window.location.hash = `/${id}`;
     setTab(id);
+    window.scrollTo({ top: 0 });
   };
 
   const addGarments = (gs: Garment[]) =>
@@ -73,13 +87,13 @@ export function App() {
     <div className="app">
       <header className="app-header">
         <div className="brandmark">
-          <span className="logo" aria-hidden>❄</span>
+          <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" aria-hidden />
           <div>
             <h1>Layer Logic</h1>
             <p className="tagline">Winter layering encyclopedia &amp; outfit rating explorer</p>
           </div>
         </div>
-        <nav className="tabs" aria-label="Sections">
+        <nav className="tabs" aria-label="Sections" ref={navRef}>
           {TABS.map((t) => (
             <button key={t.id} className={t.id === tab ? "tab active" : "tab"} aria-current={t.id === tab ? "page" : undefined} onClick={() => go(t.id)}>
               {t.label}

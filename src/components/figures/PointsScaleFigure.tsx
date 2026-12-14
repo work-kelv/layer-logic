@@ -19,7 +19,7 @@ export function PointsScaleFigure() {
   const active = hover ? cells.get(hover) : null;
 
   return (
-    <Fig title="Where the starter catalog sits on the 1–10 scale" caption="Bubble area = number of garments. Shells cluster low because their job is protection, not insulation. Hover a bubble to list the garments.">
+    <Fig title="Where the starter catalog sits on the 1–10 scale" caption="Bubble area = number of garments. Shells cluster low because their job is protection, not insulation. Hover or tap a bubble to list the garments.">
       <svg viewBox="0 0 660 240" role="img" aria-label="Dot plot of catalog garments by function code and warmth points">
         {Array.from({ length: 10 }, (_, i) => (
           <g key={i}>
@@ -38,7 +38,7 @@ export function PointsScaleFigure() {
                 const n = cells.get(k)?.length ?? 0;
                 if (!n) return null;
                 return (
-                  <g key={k} onMouseEnter={() => setHover(k)} onMouseLeave={() => setHover(null)} className="fig-hit">
+                  <g key={k} onMouseEnter={() => setHover(k)} onMouseLeave={() => setHover(null)} onClick={() => setHover((h) => (h === k ? null : k))} className="fig-hit">
                     <circle cx={X0 + i * STEP} cy={y} r={16} fill="transparent" />
                     <circle cx={X0 + i * STEP} cy={y} r={4 + Math.sqrt(n) * 4.5} className={`fig-${CODE_INFO[code].slot === "base" ? "base" : CODE_INFO[code].slot === "insulator" ? "ins" : "shell"} fig-dot${hover && hover !== k ? " dim" : ""}`} />
                     {n > 1 && <text x={X0 + i * STEP} y={y + 4} className="fig-dot-label" textAnchor="middle">{n}</text>}
@@ -50,7 +50,7 @@ export function PointsScaleFigure() {
         })}
       </svg>
       <div className="fig-tip" role="status">
-        {active ? `${hover!.slice(1)}${hover![0]}: ${active.join(" · ")}` : "Hover a bubble for the garments at that tag."}
+        {active ? `${hover!.slice(1)}${hover![0]}: ${active.join(" · ")}` : "Hover or tap a bubble for the garments at that tag."}
       </div>
     </Fig>
   );

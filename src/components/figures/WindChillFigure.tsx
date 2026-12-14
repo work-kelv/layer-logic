@@ -23,7 +23,7 @@ export function WindChillFigure() {
   const svgRef = useRef<SVGSVGElement>(null);
   const [hoverW, setHoverW] = useState<number | null>(null);
 
-  const onMove = (e: React.MouseEvent) => {
+  const onMove = (e: React.PointerEvent) => {
     const r = svgRef.current!.getBoundingClientRect();
     const vx = ((e.clientX - r.left) / r.width) * 640;
     const w = Math.round(((vx - W0) / (W1 - W0)) * WIND_MAX);
@@ -35,7 +35,7 @@ export function WindChillFigure() {
       title="Wind chill: how cold exposed skin feels"
       caption={<>North American wind chill index, defined from about 5 km/h of wind (below that it equals the air temperature). The shaded band marks where frostbite on exposed skin becomes a risk within minutes (about −28 and below).</>}
     >
-      <svg ref={svgRef} viewBox="0 0 640 280" role="img" aria-label="Line chart of wind chill against wind speed for 5, −5, −15 and −25 °C" onMouseMove={onMove} onMouseLeave={() => setHoverW(null)}>
+      <svg ref={svgRef} viewBox="0 0 640 280" role="img" aria-label="Line chart of wind chill against wind speed for 5, −5, −15 and −25 °C" onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={(e) => e.pointerType === "mouse" && setHoverW(null)} className="fig-touch">
         <rect x={W0} y={y(FROSTBITE)} width={W1 - W0} height={Y1 - y(FROSTBITE)} className="fig-danger" />
         <text x={W0 + 8} y={Y1 - 8} className="fig-small">frostbite risk zone</text>
         {[10, 0, -10, -20, -30, -40, -50].map((t) => (
@@ -66,7 +66,7 @@ export function WindChillFigure() {
       <div className="fig-tip" role="status">
         {hoverW !== null
           ? `At ${hoverW} km/h: ${TEMPS.map((t) => `${fmt(t)} °C feels like ${fmt(Math.round(windChill(t, hoverW)))} °C`).join(" · ")}`
-          : "Hover the chart to read values at any wind speed."}
+          : "Hover or tap the chart to read values at any wind speed."}
       </div>
     </Fig>
   );

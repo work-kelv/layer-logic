@@ -58,6 +58,7 @@ export function WarmthMeter({ evaluation }: { evaluation: Evaluation }) {
             className={s.cls + (hover && hover !== s.key ? " dim" : "")}
             style={{ width: pct(s.value) }}
             onMouseEnter={() => setHover(s.key)}
+            onClick={() => setHover((h) => (h === s.key ? null : s.key))}
             onFocus={() => setHover(s.key)}
             onBlur={() => setHover(null)}
             tabIndex={0}
@@ -73,7 +74,7 @@ export function WarmthMeter({ evaluation }: { evaluation: Evaluation }) {
           <span key={t} style={{ left: pct(t) }} className={t === 0 ? "first" : t === max ? "last" : ""}>{t}</span>
         ))}
       </div>
-      <div className="meter-tip" role="status">{active ? active.tip : "Hover a segment for details"}</div>
+      <div className="meter-tip" role="status">{active ? active.tip : "Hover or tap a segment for details"}</div>
     </figure>
   );
 }

@@ -114,21 +114,21 @@ export function CatalogView({ garments, userCount, onImport, onClearUser, onSend
                 const agrees = auto.code === g.code && Math.abs((auto.warmth ?? 0) - g.warmth) <= 1;
                 return (
                   <tr key={g.id}>
-                    <td>{g.brand}</td>
-                    <td>
+                    <td className="c-brand">{g.brand}</td>
+                    <td className="c-name">
                       {g.name}
                       {g.source !== "starter" && <span className="badge">{g.source}</span>}
                     </td>
-                    <td><TagChip code={g.code} warmth={g.warmth} /></td>
-                    <td>
+                    <td className="c-edit" data-label="Editorial"><TagChip code={g.code} warmth={g.warmth} /></td>
+                    <td className="c-auto" data-label="Auto-tag">
                       {auto.code && auto.warmth ? <TagChip code={auto.code} warmth={auto.warmth} muted /> : <span className="muted">—</span>}
                       <span className={agrees ? "agree" : "disagree"} title={agrees ? "Agrees with editorial tag" : "Differs from editorial tag"}>
                         {agrees ? " ✓" : " ≠"}
                       </span>
                       <span className="muted small"> {auto.confidence}</span>
                     </td>
-                    <td className="desc">{g.description}</td>
-                    <td><button className="chip-button" onClick={() => onSendToBuilder(g)}>Use in builder</button></td>
+                    <td className="desc c-desc">{g.description}</td>
+                    <td className="c-act"><button className="chip-button" onClick={() => onSendToBuilder(g)}>Use in builder</button></td>
                   </tr>
                 );
               })}

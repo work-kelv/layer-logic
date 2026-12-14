@@ -1,11 +1,24 @@
 import { useId, type ReactNode } from "react";
 
-/** Figure frame: title + responsive SVG/HTML body + caption. */
-export function Fig({ title, caption, children }: { title: string; caption?: ReactNode; children: ReactNode }) {
+/**
+ * Figure frame: title + body + caption.
+ * `wide` (default) figures are fixed-layout SVG diagrams: on phones they keep a readable minimum
+ * width and scroll sideways instead of shrinking their text to a few pixels.
+ */
+export function Fig({ title, caption, children, wide = true }: { title: string; caption?: ReactNode; children: ReactNode; wide?: boolean }) {
   return (
-    <figure className="enc-figure">
+    <figure className={`enc-figure${wide ? " is-wide" : ""}`}>
       <div className="enc-figure-title">{title}</div>
-      {children}
+      {wide ? (
+        <>
+          <div className="fig-scroll" tabIndex={0} role="group" aria-label={`${title} (scrollable)`}>
+            {children}
+          </div>
+          <div className="fig-swipe" aria-hidden>Swipe sideways to see the whole diagram →</div>
+        </>
+      ) : (
+        children
+      )}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

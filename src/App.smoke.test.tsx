@@ -76,7 +76,7 @@ describe("app smoke test", () => {
     }
     click([...el.querySelectorAll(".toc-link")].find((b) => b.textContent?.includes("stacking fleeces"))!);
     expect(el.querySelector(".enc-figure input[type=range]")).toBeTruthy();
-    expect(el.querySelector(".enc-figure svg")?.textContent).toContain("of 8 pts");
+    expect(el.querySelector(".enc-figure")?.textContent).toContain("of 8 pts");
 
     click(tab(el, "Catalog"));
     expect(el.querySelectorAll(".catalog-table tbody tr").length).toBeGreaterThan(40);

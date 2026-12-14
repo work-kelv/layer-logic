@@ -16,7 +16,7 @@ export function CompressionFigure() {
   const ys = scatter(40, 1, 1, 13);
 
   return (
-    <Fig title="Try it: shell fit over an 8D puffy" caption="The same factors the Outfit Builder applies. A second insulator under the shell crowds the space, so it counts as one fit step tighter.">
+    <Fig wide={false} title="Try it: shell fit over an 8D puffy" caption="The same factors the Outfit Builder applies. A second insulator under the shell crowds the space, so it counts as one fit step tighter.">
       <div className="fig-controls">
         <div className="segmented" role="radiogroup" aria-label="Shell fit">
           {(["roomy", "regular", "trim"] as Fit[]).map((v) => (
@@ -29,8 +29,9 @@ export function CompressionFigure() {
           <input type="checkbox" checked={stacked} onChange={(e) => setStacked(e.target.checked)} /> fleece under the puffy too
         </label>
       </div>
-      <svg viewBox="0 0 640 210" role="img" aria-label={`Puffy keeps ${Math.round(f * 100)}% of its warmth`}>
-        <g transform="translate(40 0)">
+      <div className="comp-body">
+      <svg viewBox="0 0 400 200" className="comp-svg" role="img" aria-label={`Puffy keeps ${Math.round(f * 100)}% of its warmth`}>
+        <g transform="translate(20 0)">
           <rect x={0} y={BASE_Y} width={300} height={12} className="fig-skin" rx={2} />
           {stacked && <rect x={0} y={BASE_Y - 16} width={300} height={16} className="fig-ins-soft fig-outline" />}
           <rect x={0} y={BASE_Y - (stacked ? 16 : 0) - h} width={300} height={h} className="fig-ins-soft" rx={4} />
@@ -41,10 +42,13 @@ export function CompressionFigure() {
           <line x1={-14} y1={BASE_Y - (stacked ? 16 : 0) - FULL - 8} x2={320} y2={BASE_Y - (stacked ? 16 : 0) - FULL - 8} className="fig-grid dashed" />
           <text x={322} y={BASE_Y - (stacked ? 16 : 0) - FULL - 4} className="fig-small">full loft</text>
         </g>
-        <text x={420} y={80} className="fig-big">{Math.round(f * 100)}%</text>
-        <text x={420} y={104} className="fig-label">of the puffy's warmth kept</text>
-        <text x={420} y={128} className="fig-small">8D counts as {Math.round(8 * f * 10) / 10} points</text>
       </svg>
+      <div className="comp-readout" aria-live="polite">
+        <div className="comp-big">{Math.round(f * 100)}%</div>
+        <div><strong>of the puffy's warmth kept</strong></div>
+        <div className="muted small">8D counts as {Math.round(8 * f * 10) / 10} points</div>
+      </div>
+      </div>
     </Fig>
   );
 }

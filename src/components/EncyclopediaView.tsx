@@ -17,8 +17,15 @@ export function EncyclopediaView() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
   const entry = ENTRIES.find((e) => e.id === id) ?? ENTRIES[0];
-  const open = (next: string) => (window.location.hash = `/encyclopedia/${next}`);
+  const open = (next: string) => {
+    window.location.hash = `/encyclopedia/${next}`;
+    // On phones the article starts below the topic picker; bring its title into view.
+    document.querySelector(".article")?.scrollIntoView?.({ block: "start" });
+  };
   const groups = [...new Set(ENTRIES.map((e) => e.group))];
+  const index = ENTRIES.indexOf(entry);
+  const prev = ENTRIES[index - 1];
+  const next = ENTRIES[index + 1];
 
   return (
     <div className="encyclopedia">
@@ -38,6 +45,18 @@ export function EncyclopediaView() {
           </div>
         ))}
       </nav>
+      <label className="toc-mobile">
+        <span>Topic {index + 1} of {ENTRIES.length}</span>
+        <select value={entry.id} onChange={(e) => open(e.target.value)} aria-label="Encyclopedia topic">
+          {groups.map((g) => (
+            <optgroup key={g} label={g}>
+              {ENTRIES.filter((e) => e.group === g).map((e) => (
+                <option key={e.id} value={e.id}>{e.title}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
       <article className="panel article">
         <EntryBody entry={entry} />
         {entry.related.length > 0 && (
@@ -49,6 +68,20 @@ export function EncyclopediaView() {
             })}
           </footer>
         )}
+        <nav className="pager" aria-label="Previous and next topic">
+          {prev ? (
+            <button className="pager-link" onClick={() => open(prev.id)}>
+              <span className="muted small">← Previous</span>
+              <span>{prev.title}</span>
+            </button>
+          ) : <span />}
+          {next && (
+            <button className="pager-link next" onClick={() => open(next.id)}>
+              <span className="muted small">Next →</span>
+              <span>{next.title}</span>
+            </button>
+          )}
+        </nav>
       </article>
     </div>
   );
